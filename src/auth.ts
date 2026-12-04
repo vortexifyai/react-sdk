@@ -7,7 +7,7 @@ function isVortexifyOrigin(origin: string): boolean {
   try {
     const url = new URL(origin);
     return url.origin === origin && url.protocol === "https:"
-      && ["vortexify.app", "vortexify.dev"].some(domain => url.hostname === domain || url.hostname.endsWith("." + domain));
+      && ["vortexify.ai", "vortexify.dev"].some(domain => url.hostname === domain || url.hostname.endsWith("." + domain));
   } catch {
     return false;
   }
@@ -15,7 +15,7 @@ function isVortexifyOrigin(origin: string): boolean {
 
 export function validateParentOrigin(origin: string | undefined): string {
   if (!origin || !isVortexifyOrigin(origin)) {
-    throw new Error("Vortexify requires an exact HTTPS parentOrigin on vortexify.app, vortexify.dev, or one of their subdomains.");
+    throw new Error("Vortexify requires an exact HTTPS parentOrigin on vortexify.ai, vortexify.dev, or one of their subdomains.");
   }
   return origin;
 }

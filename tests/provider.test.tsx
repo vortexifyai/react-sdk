@@ -72,13 +72,13 @@ it("handshakes with the parent and accepts refreshed tokens only from that paren
   function Consumer() { context = useVortexify(); return <span>{String(context.ready)}</span>; }
   const container = document.createElement("div");
   const root = createRoot(container);
-  const origin = "https://app.vortexify.app";
+  const origin = "https://app.vortexify.ai";
   await act(async () => root.render(<VortexifyProvider config={{ ...config, parentOrigin: origin, development: true }}><Consumer /></VortexifyProvider>));
   expect(postMessage).toHaveBeenCalledWith({ type: "IFRAME_READY" }, origin);
   expect(container.textContent).toBe("Opening application…");
   expect(context!).toBeUndefined();
   const data = { type: "RUNTIME_TOKEN", token: "one", org_id: "org" };
-  await act(async () => window.dispatchEvent(new MessageEvent("message", { source: window.parent, origin: "https://other.vortexify.app", data })));
+  await act(async () => window.dispatchEvent(new MessageEvent("message", { source: window.parent, origin: "https://other.vortexify.ai", data })));
   expect(container.textContent).toBe("Opening application…");
   await act(async () => window.dispatchEvent(new MessageEvent("message", { source: window.parent, origin: "https://other.example", data })));
   expect(container.textContent).toBe("Opening application…");

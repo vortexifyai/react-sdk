@@ -298,6 +298,10 @@ Use these client methods when building your own conversation UI or stream handli
 
 ## Changelog
 
+### v0.1.6
+
+Support HTTPS parent origins on `vortexify.ai`, `vortexify.dev`, and their subdomains.
+
 ### v0.1.5
 
 - Allow API calls to wait up to 16 minutes by default; explicit request or client timeouts take precedence.

@@ -24,7 +24,7 @@ export interface VortexifyConfig {
   appId?: string;
   appVersionId?: string;
   mode?: "preview" | "run";
-  /** Exact HTTPS origin on vortexify.app or a subdomain; required for iframes. */
+  /** Exact HTTPS origin on vortexify.ai, vortexify.dev, or their subdomains; required for iframes. */
   parentOrigin?: string;
   development?: boolean;
   /** Same-origin path forwarded by the dev server to the CLI proxy. */

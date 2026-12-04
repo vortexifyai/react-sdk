@@ -129,7 +129,7 @@ describe("service requests", () => {
 describe("iframe authentication", () => {
   it("requires both the trusted parent window and origin, and complete credentials", () => {
     const parent = {} as Window;
-    const event = { source: parent, origin: "https://app.vortexify.app", data: {
+    const event = { source: parent, origin: "https://app.vortexify.ai", data: {
       type: "RUNTIME_TOKEN", token: "token", org_id: "org",
     } } as unknown as MessageEvent;
     expect(readRuntimeAuth(event, parent, event.origin)).toEqual(auth);
@@ -141,20 +141,22 @@ describe("iframe authentication", () => {
 
   it("rejects wildcard and path-bearing parent origins", () => {
     expect(() => validateParentOrigin("*")).toThrow();
-    expect(() => validateParentOrigin("https://app.vortexify.app/path")).toThrow();
-    expect(validateParentOrigin("https://app.vortexify.app")).toBe("https://app.vortexify.app");
+    expect(() => validateParentOrigin("https://app.vortexify.ai/path")).toThrow();
+    expect(validateParentOrigin("https://app.vortexify.ai")).toBe("https://app.vortexify.ai");
   });
 
-  it.each(["https://vortexify.app", "https://app.vortexify.app", "https://tenant.app.vortexify.app"])(
+  it.each(["vortexify.ai", "vortexify.dev"].flatMap(domain => [
+    `https://${domain}`, `https://app.${domain}`, `https://tenant.app.${domain}`,
+  ]))(
     "accepts trusted HTTPS origins: %s", (origin) => {
       expect(validateParentOrigin(origin)).toBe(origin);
     },
   );
 
   it.each([
-    "https://other.example", "https://evilvortexify.app", "https://vortexify.app.evil.example",
-    "https://app.vortexify.app.evil.example", "http://app.vortexify.app", "null",
-    "https://app.vortexify.app/", "https://vortexify.app@evil.example",
+    "https://other.example", "https://evilvortexify.ai", "https://vortexify.ai.evil.example",
+    "https://app.vortexify.ai.evil.example", "http://app.vortexify.ai", "null",
+    "https://app.vortexify.ai/", "https://vortexify.ai@evil.example",
   ])("rejects untrusted origins even if they match the supplied parent origin: %s", (origin) => {
     expect(() => validateParentOrigin(origin)).toThrow();
     const parent = {} as Window;
