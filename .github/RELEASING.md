@@ -15,8 +15,8 @@ Update `version` in `package.json` and `package-lock.json` (including the root p
 Commit those files with the source changes, merge and push them to `main`, then tag that commit. For the prepared release:
 
 ```sh
-git tag v0.1.4
-git push origin v0.1.4
+git tag v0.1.6
+git push origin v0.1.6
 ```
 
 The workflow installs locked dependencies, tests and builds the SDK, and verifies the packed npm package name and version. The tag must match the committed package version and changelog. A separate job publishes the built files to npm. After publication, another job creates a GitHub Release containing those same files and generated release notes.
